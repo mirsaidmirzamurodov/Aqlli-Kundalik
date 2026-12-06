@@ -1,0 +1,258 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "O'quvchi profili va bildirishnoma sozlamalari (baholar saqlanmaydi)",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "grade": {
+          "type": "integer",
+          "description": "O'quvchi sinfi (1 dan 11 gacha)"
+        },
+        "shift": {
+          "type": "string",
+          "enum": ["1-smena", "2-smena"]
+        },
+        "schoolName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "lessonReminderMinutes": {
+          "type": "integer",
+          "enum": [5, 10, 15, 30]
+        },
+        "examRemindersEnabled": {
+          "type": "boolean"
+        },
+        "browserNotificationsEnabled": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "email",
+        "grade",
+        "shift",
+        "lessonReminderMinutes",
+        "examRemindersEnabled",
+        "browserNotificationsEnabled"
+      ]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "O'quvchining o'quv fani",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "color": {
+          "type": "string",
+          "enum": ["blue", "sky", "indigo", "teal", "emerald", "amber", "rose", "violet"]
+        },
+        "teacher": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "room": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "color"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Haftalik jadvaldagi dars soati",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "subjectName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "subjectColor": {
+          "type": "string",
+          "enum": ["blue", "sky", "indigo", "teal", "emerald", "amber", "rose", "violet"]
+        },
+        "dayOfWeek": {
+          "type": "integer",
+          "description": "1=Dushanba, 2=Seshanba, 3=Chorshanba, 4=Payshanba, 5=Juma, 6=Shanba"
+        },
+        "period": {
+          "type": "integer"
+        },
+        "startTime": {
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "endTime": {
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "room": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "teacher": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "subjectId",
+        "subjectName",
+        "subjectColor",
+        "dayOfWeek",
+        "period",
+        "startTime",
+        "endTime"
+      ]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Imtihon yoki nazorat ishi taqvimi (baholarsiz)",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "subjectName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "subjectColor": {
+          "type": "string",
+          "enum": ["blue", "sky", "indigo", "teal", "emerald", "amber", "rose", "violet"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "time": {
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "room": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "remind7Days": {
+          "type": "boolean"
+        },
+        "remind3Days": {
+          "type": "boolean"
+        },
+        "remind1Day": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "subjectName",
+        "subjectColor",
+        "title",
+        "date",
+        "time",
+        "remind7Days",
+        "remind3Days",
+        "remind1Day"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "O'quvchi shaxsiy profili va sozlamalari"
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "O'quvchi fanlari ro'yxati"
+    },
+    "/users/{userId}/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Haftalik dars jadvali yozuvlari"
+    },
+    "/users/{userId}/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "Imtihonlar taqvimi va eslatma sozlamalari"
+    }
+  }
+}

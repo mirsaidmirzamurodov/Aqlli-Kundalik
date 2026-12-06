@@ -1,0 +1,8 @@
+{
+  "name": " Aqlli Kundalik",
+  "description": "O\u0027quvchilar uchun zamonaviy dars jadvali, imtihonlar taqvimi va aqlli eslatmalar kundaligi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
